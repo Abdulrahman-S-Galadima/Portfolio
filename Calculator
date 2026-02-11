@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeAlpha Neon Calculator</title>
+
+<style>
+/* ------------------- STYLES ------------------- */
+
+* {
+    padding: 0;
+    My-all-documents: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #111;
+}
+
+.card {
+    position: relative;
+    width: 350px;
+    padding: 40px 30px;
+    background: #000;
+    color: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(#206ad8, #03c6e0, #00ffc8, #ff2dff);
+    animation: rotate 2s linear infinite;
+    top: -50%;
+    left: -50%;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    background: #000;
+    border-radius: 10px;
+    z-index: 1;
+}
+
+.card-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* ------------------- DISPLAY STYLE ------------------- */
+
+.display {
+    width: 100%;
+    padding: 18px;
+    font-size: 2em;
+    text-align: right;
+    border: none;
+    border-radius: 15px;
+    outline: none;
+    background: #111;
+    color: #00f5e8;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow:
+        0 0 25px rgba(0,255,255,0.5),
+        0 0 45px rgba(0,255,255,0.3),
+        inset 0 0 15px rgba(0,255,255,0.3);
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    0% {
+        box-shadow:
+            0 0 15px rgba(0,255,255,0.3),
+            0 0 25px rgba(0,255,255,0.2),
+            inset 0 0 10px rgba(0,255,255,0.2);
+    }
+    100% {
+        box-shadow:
+            0 0 30px rgba(0,255,255,0.8),
+            0 0 60px rgba(0,255,255,0.4),
+            inset 0 0 25px rgba(0,255,255,0.4);
+    }
+}
+
+/* ------------------- BUTTON STYLING ------------------- */
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    padding: 18px;
+    background: #222;
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 1.2em;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0,255,255,0.2);
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #00e0ff;
+    color: #000;
+    transform: scale(1.05);
+}
+
+.equal {
+    grid-column: span 2;
+    background: #00fff2;
+    color: black;
+    font-weight: bold;
+    box-shadow: 0 0 20px rgba(0,255,255,0.7);
+}
+
+.equal:hover {
+    background: #00d9cc;
+    transform: scale(1.07);
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+    <div class="card-content">
+
+        <input type="text" class="display" id="display" disabled>
+
+        <div class="buttons">
+            <button onclick="clearDisplay()">C</button>
+            <button onclick="deleteChar()">⌫</button>
+            <button onclick="appendChar('%')">%</button>
+            <button onclick="appendChar('/')">÷</button>
+
+            <button onclick="appendChar('7')">7</button>
+            <button onclick="appendChar('8')">8</button>
+            <button onclick="appendChar('9')">9</button>
+            <button onclick="appendChar('*')">×</button>
+
+            <button onclick="appendChar('4')">4</button>
+            <button onclick="appendChar('5')">5</button>
+            <button onclick="appendChar('6')">6</button>
+            <button onclick="appendChar('-')">−</button>
+
+            <button onclick="appendChar('1')">1</button>
+            <button onclick="appendChar('2')">2</button>
+            <button onclick="appendChar('3')">3</button>
+            <button onclick="appendChar('+')">+</button>
+
+            <button onclick="appendChar('0')">0</button>
+            <button onclick="appendChar('.')">.</button>
+
+            <button class="equal" onclick="calculate()">=</button>
+        </div>
+
+    </div>
+</div>
+
+
+<script>
+// Calculator Logic
+const display = document.getElementById('display');
+
+function appendChar(char) { display.value += char; }
+function clearDisplay() { display.value = ""; }
+function deleteChar() { display.value = display.value.slice(0, -1); }
+
+function calculate() {
+    try {
+        // Wannan yana lissafin abin da ke screen
+        display.value = eval(display.value);
+    } catch {
+        display.value = "Error";
+    }
+}
+</script>
+
+</body>
+</html>
